@@ -1,0 +1,34 @@
+{
+  "rules": [
+    {
+      "enabled": true,
+      "name": "finance-cost-optimization",
+      "type": "Lifecycle",
+      "definition": {
+        "actions": {
+          "version": {
+            "tierToCool": {
+              "daysAfterCreationGreaterThan": 30
+            }
+          },
+          "baseBlob": {
+            "tierToCool": {
+              "daysAfterModificationGreaterThan": 30
+            },
+            "tierToCold": {
+              "daysAfterModificationGreaterThan": 90
+            }
+          }
+        },
+        "filters": {
+          "blobTypes": [
+            "blockBlob"
+          ],
+          "prefixMatch": [
+            "finance-reports/"
+          ]
+        }
+      }
+    }
+  ]
+}
